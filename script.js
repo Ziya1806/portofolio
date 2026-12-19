@@ -62,7 +62,7 @@ $$('.f').forEach(b=>b.addEventListener('click',()=>{
 
 /* modal */
 const dlg=$('#dlg');
-function openM(meta,title,desc,items,file,verify){
+function openM(meta,title,desc,items,file,verify,repo){
   $('#dm').textContent=meta;$('#dt').textContent=title;$('#dd').textContent=desc;
   const ul=$('#dl');ul.innerHTML='';items.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li)});
   const media=$('#dmedia');media.innerHTML='';
@@ -80,12 +80,17 @@ function openM(meta,title,desc,items,file,verify){
     v.className='btn';v.textContent='Cek Verifikasi ↗';
     act.append(v);
   }
+  if(repo){
+    const r=document.createElement('a');r.href=repo;r.target='_blank';r.rel='noopener noreferrer';
+    r.className='btn p';r.textContent='Buka Dokumentasi GitHub ↗';
+    act.append(r);
+  }
   dlg.showModal();
 }
 const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
 $$('[data-m]').forEach(b=>b.addEventListener('click',()=>{
   const [meta,title,desc,...items]=b.dataset.m.split('|').map(dec);
-  openM(meta,title,desc,items,b.dataset.file||'',b.dataset.verify||'');
+  openM(meta,title,desc,items,b.dataset.file||'',b.dataset.verify||'',b.dataset.repo||'');
 }));
 $('#dx').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
